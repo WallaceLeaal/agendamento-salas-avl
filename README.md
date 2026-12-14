@@ -1,30 +1,40 @@
-# Agendamento de Salas com Arvore AVL
+# Agendamento de salas com árvore AVL
 
-Atividade da disciplina Estrutura de Dados II (DSM - FATEC).
+**C++17 · Estrutura de Dados II · DSM · Fatec Porto Ferreira**
 
-## Objetivo
-Criar um sistema em C++ que permita reservar uma sala, detectar conflitos de horarios e consultar a agenda do dia usando uma arvore AVL.
+Programa de terminal para organizar a agenda diária de uma sala. As reservas ficam em memória e a agenda volta ao estado inicial quando o programa é reaberto.
 
-## Arquivos
-- `agendamento_avl.cpp`: programa principal em C++
-- `01_prompt_utilizado.txt`: prompt empregado como apoio
-- `04_analise_critica.txt`: avaliacao da implementacao
+## Quando duas reservas entram em conflito?
 
-Os relatorios em PDF e evidencias podem ser adicionados separadamente.
+A reserva das 10h às 11h ocupa a sala até o início das 11h. Por isso, uma reunião às 11h pode entrar na agenda. Uma às 10h30 precisa ser recusada.
+
+O [código em C++](agendamento_avl.cpp) ordena as reservas pelo início. Como elas nunca se sobrepõem, a busca pode descartar uma subárvore a cada comparação. A AVL mantém a busca e a inserção em **O(log n)**. O percurso em ordem lista as **n** reservas em **O(n)**.
 
 ## Compilar e executar
-```bash
+
+Com Git e g++ instalados, execute no PowerShell.
+
+```powershell
+git clone https://github.com/WallaceLeaal/agendamento-salas-avl.git
+cd agendamento-salas-avl
 g++ -std=c++17 -Wall -Wextra -o agendamento_avl agendamento_avl.cpp
-./agendamento_avl
+.\agendamento_avl.exe
 ```
-No Windows, execute `agendamento_avl.exe` apos compilar.
 
-## Como usar
-1. Escolha 1 para agendar sala, informando nome, inicio e fim em HH:MM.
-2. Escolha 2 para visualizar a agenda em ordem cronologica.
-3. Escolha 3 para sair.
+No Linux e macOS, use `./agendamento_avl` na última linha.
 
-Reservas iniciais: Daily Standup (10:00-11:00) e Planejamento Trimestral (15:00-17:00).
+## Reproduzir os cenários
 
-## Observacao
-O sistema utiliza intervalos [inicio, fim): terminar as 11:00 e iniciar outra reuniao as 11:00 nao constitui conflito.
+Escolha **2** para conferir as reservas iniciais, Daily Standup (10h–11h) e Planejamento Trimestral (15h–17h). Use **1** para cada tentativa abaixo.
+
+| Nome | Início | Fim | Resultado esperado |
+| --- | --- | --- | --- |
+| Revisão | 10:30 | 11:30 | Conflito com a Daily Standup |
+| Demonstração | 11:00 | 12:00 | Reserva aceita |
+| Oficina | 14:00 | 14:00 | Horário inválido |
+
+Use **2** para conferir a ordem cronológica e **3** para sair.
+
+## Material da atividade
+
+O prompt de apoio e a análise crítica são identificados como `01_prompt_utilizado.txt` e `04_analise_critica.txt`.
