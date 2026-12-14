@@ -4,6 +4,26 @@
 
 Programa de terminal para organizar a agenda diária de uma sala. As reservas ficam em memória e a agenda volta ao estado inicial quando o programa é reaberto.
 
+## Decisão de conflito
+
+```mermaid
+flowchart TD
+ A{Existe reserva no nó?} -->|Não| B[Horário livre]
+ A -->|Sim| C{Há sobreposição?}
+ C -->|Sim| D[Recusar]
+ C -->|Não| E{Termina antes ou no início da reserva?}
+ E -->|Sim| F[Buscar à esquerda]
+ E -->|Não| G[Buscar à direita]
+ F --> A
+ G --> A
+```
+
+## Testes automatizados
+
+Com Python 3 e g++ disponíveis, execute `python -m unittest -v test_agenda` na raiz. Os [testes](test_agenda.py) compilam o programa em pasta temporária e verificam sobreposições, horários inválidos, reservas consecutivas e a ordem da listagem.
+
+[Ver execuções no GitHub Actions](https://github.com/WallaceLeaal/agendamento-salas-avl/actions/workflows/verificar.yml)
+
 ## Quando duas reservas entram em conflito?
 
 A reserva das 10h às 11h ocupa a sala até o início das 11h. Por isso, uma reunião às 11h pode entrar na agenda. Uma às 10h30 precisa ser recusada.
